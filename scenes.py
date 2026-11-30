@@ -295,38 +295,49 @@ def s_melbourne(w, h):
 def s_jerusalem(w, h):
     img, d = canvas(w, h)
     sky(d, w, h, (240, 214, 168), (250, 240, 214))
-    sun(d, w * 0.5, h * 0.24, 14, (250, 200, 110))
-    gy = h * 0.85
+    sun(d, w * 0.90, h * 0.18, 9, (250, 200, 110))
+    gy = h * 0.86
     d.rectangle([0, gy * SS, w * SS, h * SS], fill=(206, 188, 150))
-    # old-city wall + dome
-    d.rectangle([0, (gy - h * 0.16) * SS, w * SS, gy * SS], fill=(216, 198, 160))
-    for i in range(12):
-        d.rectangle([(i * w / 12 + 3) * SS, (gy - h * 0.20) * SS,
-                     (i * w / 12 + 10) * SS, (gy - h * 0.16) * SS],
-                    fill=(216, 198, 160))
-    cx = w * 0.30
-    d.pieslice([(cx - w * 0.09) * SS, (gy - h * 0.46) * SS,
-                (cx + w * 0.09) * SS, (gy - h * 0.20) * SS], 180, 360,
+    # old-city wall + dome, kept small at the back left
+    d.rectangle([0, (gy - h * 0.13) * SS, w * SS, gy * SS], fill=(216, 198, 160))
+    cx = w * 0.12
+    d.pieslice([(cx - w * 0.05) * SS, (gy - h * 0.35) * SS,
+                (cx + w * 0.05) * SS, (gy - h * 0.13) * SS], 180, 360,
                fill=(196, 164, 60))
-    d.rectangle([(cx - w * 0.09) * SS, (gy - h * 0.33) * SS,
-                 (cx + w * 0.09) * SS, (gy - h * 0.16) * SS], fill=(226, 208, 168))
-    # two podiums + rotation arrows
-    for px, col in [(0.60, (44, 84, 148)), (0.82, (120, 120, 128))]:
-        d.rectangle([(w * px - w * 0.055) * SS, (gy - h * 0.20) * SS,
-                     (w * px + w * 0.055) * SS, gy * SS], fill=col)
-        d.ellipse([(w * px - 6) * SS, (gy - h * 0.30) * SS,
-                   (w * px + 6) * SS, (gy - h * 0.215) * SS], fill=(232, 198, 164))
-    import math
-    acx, acy, ar = w * 0.71, gy - h * 0.42, w * 0.085
-    for a0 in (200, 20):
-        d.arc([(acx - ar) * SS, (acy - ar * 0.62) * SS, (acx + ar) * SS,
-               (acy + ar * 0.62) * SS], a0, a0 + 130, fill=(150, 44, 48),
-              width=SS * 3)
-    for ang in (330, 150):
-        x = acx + ar * math.cos(math.radians(ang))
-        y = acy + ar * 0.62 * math.sin(math.radians(ang))
-        d.polygon([((x - 6) * SS, y * SS), ((x + 6) * SS, y * SS),
-                   (x * SS, (y - 8) * SS)], fill=(150, 44, 48))
+    d.rectangle([(cx - w * 0.05) * SS, (gy - h * 0.24) * SS,
+                 (cx + w * 0.05) * SS, (gy - h * 0.13) * SS], fill=(226, 208, 168))
+    ty = gy - h * 0.20  # table top
+    # the two leaders, seated at the table facing each other
+    for fx, col in [(w * 0.245, (44, 84, 148)), (w * 0.795, (110, 110, 118))]:
+        d.ellipse([(fx - 6.5) * SS, (ty - h * 0.31) * SS,
+                   (fx + 6.5) * SS, (ty - h * 0.31 + 13) * SS],
+                  fill=(232, 198, 164))
+        d.polygon([((fx - w * 0.048) * SS, gy * SS),
+                   ((fx - w * 0.030) * SS, (ty - h * 0.15) * SS),
+                   ((fx + w * 0.030) * SS, (ty - h * 0.15) * SS),
+                   ((fx + w * 0.048) * SS, gy * SS)], fill=col)
+    # negotiation table in two halves, split apart
+    midx = w * 0.52
+    for x0, x1 in [(w * 0.30, midx - w * 0.016), (midx + w * 0.016, w * 0.74)]:
+        d.polygon([(x0 * SS, ty * SS), (x1 * SS, ty * SS),
+                   ((x1 - w * 0.012) * SS, gy * SS),
+                   ((x0 + w * 0.012) * SS, gy * SS)], fill=(122, 96, 62))
+    # jagged crack down the split
+    pts = [(midx, ty - h * 0.03), (midx - w * 0.014, ty + h * 0.06),
+           (midx + w * 0.012, ty + h * 0.12), (midx - w * 0.010, gy - h * 0.01)]
+    d.line([(px * SS, py * SS) for px, py in pts], fill=(56, 38, 24),
+           width=SS * 2)
+    # the torn agreement, halves angled apart on the table
+    d.polygon([((midx - w * 0.088) * SS, (ty - h * 0.01) * SS),
+               ((midx - w * 0.010) * SS, (ty - h * 0.055) * SS),
+               ((midx - w * 0.010) * SS, (ty + h * 0.01) * SS),
+               ((midx - w * 0.088) * SS, (ty + h * 0.035) * SS)],
+              fill=(252, 250, 244), outline=(150, 146, 134))
+    d.polygon([((midx + w * 0.010) * SS, (ty - h * 0.055) * SS),
+               ((midx + w * 0.088) * SS, (ty - h * 0.01) * SS),
+               ((midx + w * 0.088) * SS, (ty + h * 0.035) * SS),
+               ((midx + w * 0.010) * SS, (ty + h * 0.01) * SS)],
+              fill=(252, 250, 244), outline=(150, 146, 134))
     return img.resize((w, h), Image.LANCZOS)
 
 
@@ -587,24 +598,44 @@ def s_pretoria(w, h):
 
 def s_spain(w, h):
     img, d = canvas(w, h)
-    sky(d, w, h, (172, 198, 226), (240, 228, 198))
-    sun(d, w * 0.88, h * 0.18, 11)
-    gy = h * 0.88
-    d.rectangle([0, gy * SS, w * SS, h * SS], fill=(196, 178, 148))
-    # seat bars: PP blue 134, PSOE red 115, Vox green 53 (of 350)
-    bx, bw = w * 0.06, w * 0.52
-    for i, (frac, col) in enumerate([(134 / 350, (36, 84, 148)),
-                                     (115 / 350, (196, 52, 56)),
-                                     (53 / 350, (52, 130, 66))]):
-        yy = h * (0.16 + i * 0.19)
-        d.rectangle([bx * SS, yy * SS, (bx + bw) * SS, (yy + h * 0.13) * SS],
-                    fill=(232, 228, 216))
-        d.rectangle([bx * SS, yy * SS, (bx + bw * frac / 0.55) * SS,
-                     (yy + h * 0.13) * SS], fill=col)
-    # majority line at 176/350
-    mx = bx + bw * (176 / 350) / 0.55
-    d.line([mx * SS, h * 0.10 * SS, mx * SS, h * 0.66 * SS],
-           fill=(26, 28, 34), width=SS * 2)
+    sky(d, w, h, (186, 200, 222), (246, 230, 192))
+    sun(d, w * 0.90, h * 0.16, 10)
+    gy = h * 0.86
+    d.rectangle([0, gy * SS, w * SS, h * SS], fill=(198, 182, 150))
+    # congress building: steps, six columns, pediment, Spanish flag
+    bx0, bx1 = w * 0.07, w * 0.60
+    for i in range(3):
+        d.rectangle([(bx0 - (3 - i) * w * 0.012) * SS,
+                     (gy - h * 0.03 * (i + 1)) * SS,
+                     (bx1 + (3 - i) * w * 0.012) * SS,
+                     (gy - h * 0.03 * i) * SS], fill=(214, 204, 182))
+    top_step = gy - h * 0.09
+    coltop = top_step - h * 0.34
+    d.rectangle([bx0 * SS, coltop * SS, bx1 * SS, top_step * SS],
+                fill=(228, 220, 200))
+    for i in range(6):
+        cx = bx0 + (bx1 - bx0) * (i + 0.5) / 6
+        cw = w * 0.028
+        d.rectangle([(cx - cw / 2) * SS, coltop * SS, (cx + cw / 2) * SS,
+                     top_step * SS], fill=(250, 246, 234))
+        d.rectangle([(cx - cw / 2) * SS, coltop * SS, (cx - cw * 0.18) * SS,
+                     top_step * SS], fill=(206, 198, 176))
+    d.rectangle([(bx0 - w * 0.015) * SS, (coltop - h * 0.055) * SS,
+                 (bx1 + w * 0.015) * SS, coltop * SS], fill=(214, 204, 182))
+    midx = (bx0 + bx1) / 2
+    d.polygon([((bx0 - w * 0.015) * SS, (coltop - h * 0.055) * SS),
+               ((bx1 + w * 0.015) * SS, (coltop - h * 0.055) * SS),
+               (midx * SS, (coltop - h * 0.20) * SS)],
+              fill=(228, 220, 200), outline=(178, 168, 144))
+    d.line([midx * SS, (coltop - h * 0.20) * SS, midx * SS,
+            (coltop - h * 0.34) * SS], fill=(60, 58, 54), width=SS * 2)
+    fy0 = coltop - h * 0.34
+    d.rectangle([midx * SS, fy0 * SS, (midx + w * 0.085) * SS,
+                 (fy0 + h * 0.045) * SS], fill=(196, 52, 56))
+    d.rectangle([midx * SS, (fy0 + h * 0.045) * SS, (midx + w * 0.085) * SS,
+                 (fy0 + h * 0.09) * SS], fill=(240, 196, 60))
+    d.rectangle([midx * SS, (fy0 + h * 0.09) * SS, (midx + w * 0.085) * SS,
+                 (fy0 + h * 0.135) * SS], fill=(196, 52, 56))
     # ballot box with check slip
     x0, y0 = w * 0.68, h * 0.34
     d.polygon([(x0 * SS, y0 * SS), ((x0 + w * 0.24) * SS, y0 * SS),
@@ -626,25 +657,36 @@ def s_spain(w, h):
 
 def s_hormuz(w, h):
     img, d = canvas(w, h)
-    sky(d, w, h, (150, 178, 205), (226, 214, 188), split=0.45)
-    sun(d, w * 0.10, h * 0.16, 10)
+    sky(d, w, h, (158, 176, 200), (240, 216, 180), split=0.45)
+    sun(d, w * 0.08, h * 0.15, 10)
     d.rectangle([0, h * 0.45 * SS, w * SS, h * SS], fill=(58, 102, 138))
     for i in range(5):
         yy = h * (0.52 + i * 0.09)
         d.line([w * (0.04 + 0.07 * (i % 2)) * SS, yy * SS,
                 w * (0.30 + 0.07 * (i % 2)) * SS, yy * SS],
                fill=(120, 168, 196), width=SS * 2)
-    # tanker hull + superstructure
-    hx, hy = w * 0.30, h * 0.52
-    d.polygon([(hx * SS, hy * SS), ((hx + w * 0.52) * SS, hy * SS),
-               ((hx + w * 0.46) * SS, (hy + h * 0.20) * SS),
-               ((hx + w * 0.05) * SS, (hy + h * 0.20) * SS)],
+    # distant second tanker, muted silhouette on the horizon
+    d.polygon([(w * 0.03 * SS, h * 0.47 * SS), (w * 0.235 * SS, h * 0.47 * SS),
+               (w * 0.215 * SS, h * 0.515 * SS), (w * 0.05 * SS, h * 0.515 * SS)],
+              fill=(86, 110, 132))
+    d.rectangle([w * 0.03 * SS, h * 0.445 * SS, w * 0.235 * SS, h * 0.47 * SS],
+                fill=(110, 128, 146))
+    d.rectangle([w * 0.185 * SS, h * 0.415 * SS, w * 0.225 * SS, h * 0.445 * SS],
+                fill=(150, 158, 164))
+    # tanker hull + superstructure (hero ship, large)
+    hx, hy = w * 0.14, h * 0.54
+    d.polygon([(hx * SS, hy * SS), ((hx + w * 0.62) * SS, hy * SS),
+               ((hx + w * 0.55) * SS, (hy + h * 0.22) * SS),
+               ((hx + w * 0.05) * SS, (hy + h * 0.22) * SS)],
               fill=(38, 42, 50))
-    d.rectangle([hx * SS, (hy - h * 0.10) * SS, (hx + w * 0.52) * SS, hy * SS],
+    d.rectangle([hx * SS, (hy - h * 0.11) * SS, (hx + w * 0.62) * SS, hy * SS],
                 fill=(176, 42, 48))
-    d.rectangle([(hx + w * 0.40) * SS, (hy - h * 0.26) * SS,
-                 (hx + w * 0.50) * SS, (hy - h * 0.10) * SS],
+    d.rectangle([(hx + w * 0.48) * SS, (hy - h * 0.29) * SS,
+                 (hx + w * 0.60) * SS, (hy - h * 0.11) * SS],
                 fill=(238, 234, 224))
+    d.rectangle([(hx + w * 0.515) * SS, (hy - h * 0.36) * SS,
+                 (hx + w * 0.565) * SS, (hy - h * 0.29) * SS],
+                fill=(210, 204, 190))
     # mine with spikes, labelled by a question mark buoy
     import math
     cx, cy, r = w * 0.86, h * 0.66, h * 0.13
@@ -812,6 +854,40 @@ def s_gaza(w, h):
                  (cy2 + 5) * SS], fill=(196, 40, 44))
     d.rectangle([(cx2 - 5) * SS, (cy2 - 2.4) * SS, (cx2 + 5) * SS,
                  (cy2 + 2.4) * SS], fill=(196, 40, 44))
+    # mourners standing behind, heads bowed
+    for fx in (w * 0.475, w * 0.615, w * 0.885):
+        d.ellipse([(fx - 4.5) * SS, (gy - h * 0.335) * SS,
+                   (fx + 4.5) * SS, (gy - h * 0.335 + 9) * SS],
+                  fill=(52, 48, 46))
+        d.polygon([((fx - w * 0.028) * SS, gy * SS),
+                   ((fx - w * 0.016) * SS, (gy - h * 0.23) * SS),
+                   ((fx + w * 0.016) * SS, (gy - h * 0.23) * SS),
+                   ((fx + w * 0.028) * SS, gy * SS)], fill=(52, 48, 46))
+    # two shrouded stretchers in front - the funerals in the deck;
+    # each shroud carries the red cross of the dead men's service
+    sy = gy - h * 0.03
+    for sx in (w * 0.385, w * 0.655):
+        # stretcher frame: poles + legs under the shroud
+        d.line([((sx - w * 0.02) * SS, (sy + h * 0.012) * SS),
+                ((sx + w * 0.225) * SS, (sy + h * 0.012) * SS)],
+               fill=(84, 66, 50), width=SS * 2)
+        for lx in (sx + w * 0.015, sx + w * 0.185):
+            d.line([(lx * SS, (sy + h * 0.012) * SS),
+                    ((lx - w * 0.008) * SS, (gy - h * 0.004) * SS)],
+                   fill=(84, 66, 50), width=SS * 2)
+        d.polygon([(sx * SS, (sy - h * 0.105) * SS),
+                   ((sx + w * 0.20) * SS, (sy - h * 0.105) * SS),
+                   ((sx + w * 0.215) * SS, sy * SS),
+                   ((sx - w * 0.015) * SS, sy * SS)], fill=(226, 217, 198),
+                  outline=(110, 100, 86))
+        d.ellipse([(sx + w * 0.006) * SS, (sy - h * 0.155) * SS,
+                   (sx + w * 0.05) * SS, (sy - h * 0.095) * SS],
+                  fill=(226, 217, 198), outline=(110, 100, 86))
+        ccx, ccy = sx + w * 0.118, sy - h * 0.052
+        d.rectangle([(ccx - 1.8) * SS, (ccy - 4.0) * SS, (ccx + 1.8) * SS,
+                     (ccy + 4.0) * SS], fill=(196, 40, 44))
+        d.rectangle([(ccx - 4.0) * SS, (ccy - 1.8) * SS, (ccx + 4.0) * SS,
+                     (ccy + 1.8) * SS], fill=(196, 40, 44))
     return img.resize((w, h), Image.LANCZOS)
 
 
@@ -838,7 +914,7 @@ def s_kohlu(w, h):
 
 def s_truce(w, h):
     img, d = canvas(w, h)
-    sky(d, w, h, (168, 188, 216), (238, 226, 196))
+    sky(d, w, h, (172, 186, 208), (244, 228, 190))
     gy = h * 0.80
     # skyline with a gold dome
     for bx, bw, bh, col in [(0.02, 0.16, 0.30, (88, 96, 116)), (0.20, 0.12, 0.22, (104, 110, 128)),

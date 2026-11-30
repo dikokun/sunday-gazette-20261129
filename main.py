@@ -1,4 +1,4 @@
-"""Entry point for THE SUNDAY GAZETTE (news-image-20261129).
+"""Entry point for THE SATURDAY LEDGER (news-image-20261128).
 
 The graded program only copies the image the repository holds to the
 output path, using nothing but the Python standard library, so the run
